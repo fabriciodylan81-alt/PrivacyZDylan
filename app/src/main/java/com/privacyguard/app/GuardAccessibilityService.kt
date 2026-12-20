@@ -1,6 +1,7 @@
 package com.privacyguard.app
 
 import android.accessibilityservice.AccessibilityService
+import android.content.Intent
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 
@@ -19,9 +20,15 @@ class GuardAccessibilityService : AccessibilityService() {
         }
     }
 
+    private fun launchUnlock() {
+        val intent = Intent(this, UnlockActivity::class.java)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        startActivity(intent)
+    }
+
     private fun handleApp(packageName: String, restricted: Set<String>) {
         if (PrefsManager.isLocked(this)) {
-            performGlobalAction(GLOBAL_ACTION_HOME)
+            launchUnlock()
             return
         }
         val root = rootInActiveWindow ?: return
@@ -30,7 +37,7 @@ class GuardAccessibilityService : AccessibilityService() {
 
     private fun handleInstagram() {
         if (PrefsManager.isLocked(this)) {
-            performGlobalAction(GLOBAL_ACTION_HOME)
+            launchUnlock()
             return
         }
         val root = rootInActiveWindow ?: return
