@@ -10,6 +10,19 @@ import android.view.WindowManager
 
 object OverlayManager {
 
+    private val activeViews = mutableListOf<View>()
+
+    fun clearAll(context: Context) {
+        val wm = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        for (v in activeViews) {
+            try {
+                wm.removeView(v)
+            } catch (e: Exception) {
+            }
+        }
+        activeViews.clear()
+    }
+
     fun coverArea(context: Context, bounds: Rect) {
         val wm = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
 
@@ -34,6 +47,7 @@ object OverlayManager {
 
         try {
             wm.addView(overlayView, params)
+            activeViews.add(overlayView)
         } catch (e: Exception) {
         }
     }
