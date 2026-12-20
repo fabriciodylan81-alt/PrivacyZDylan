@@ -2,6 +2,7 @@ package com.privacyguard.app
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
+import android.graphics.Rect
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 
@@ -14,7 +15,7 @@ class GuardAccessibilityService : AccessibilityService() {
         val packageName = event.packageName?.toString() ?: return
 
         if (packageName in WHATSAPP) {
-            handleApp(packageName, PrefsManager.getRestrictedContacts(this))
+            handleApp(PrefsManager.getRestrictedContacts(this))
         } else if (packageName == INSTAGRAM) {
             handleInstagram()
         }
@@ -26,7 +27,7 @@ class GuardAccessibilityService : AccessibilityService() {
         startActivity(intent)
     }
 
-    private fun handleApp(packageName: String, restricted: Set<String>) {
+    private fun handleApp(restricted: Set<String>) {
         if (PrefsManager.isLocked(this)) {
             launchUnlock()
             return
@@ -56,26 +57,34 @@ class GuardAccessibilityService : AccessibilityService() {
     }
 
     private fun hideRows(node: AccessibilityNodeInfo, restricted: Set<String>) {
+        OverlayManager.clearAll(this)
         if (restricted.isEmpty()) return
+
+        val screenHeight = resources.displayMetrics.heightPixels
+        val screenWidth = resources.displayMetrics.widthPixels
+        val maxRowHeight = screenHeight / 6
 
         for (name in restricted) {
             val matches = node.findAccessibilityNodeInfosByText(name)
             for (match in matches) {
-                var target: AccessibilityNodeInfo? = match
-                var hops = 0
-                while (target != null && hops < 4) {
-                    if (target.isClickable) break
-                    target = target.parent
-                    hops++
-                }
-                target?.let {
-                    val bounds = android.graphics.Rect()
-                    it.getBoundsInScreen(bounds)
-                    OverlayManager.coverArea(this, bounds)
-                }
+                val bounds = Rect()
+                match.getBoundsInScreen(bounds)
+                if (bounds.width() <= 0 || bounds.height() <= 0) continue
+                if (bounds.height() > maxRowHeight) continue
+                if (bounds.width() > screenWidth) continue
+
+                val expanded = Rect(
+                    0,
+                    bounds.top - 8,
+                    screenWidth,
+                    bounds.bottom + 8
+                )
+                OverlayManager.coverArea(this, expanded)
             }
         }
     }
 
-    override fun onInterrupt() {}
+    override fun onInterrupt() {
+        OverlayManager.clearAll(this)
+    }
 }
