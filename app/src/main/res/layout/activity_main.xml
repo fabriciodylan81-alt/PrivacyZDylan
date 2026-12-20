@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Privacy Guard"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="1) Activa los permisos:" />
+
+    <Button
+        android:id="@+id/btnOverlayPermission"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Permitir 'Mostrar sobre otras apps'" />
+
+    <Button
+        android:id="@+id/btnAccessibilityPermission"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Activar servicio de Accesibilidad" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:textStyle="bold"
+        android:text="2) WhatsApp — restringir por 7 días" />
+
+    <EditText
+        android:id="@+id/editContactName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre tal como aparece en WhatsApp" />
+
+    <Button
+        android:id="@+id/btnAddContact"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Restringir 7 días" />
+
+    <TextView
+        android:id="@+id/textContactList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="(sin restricciones activas)" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:textStyle="bold"
+        android:text="3) Instagram — silenciar siempre" />
+
+    <EditText
+        android:id="@+id/editInstagramContact"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Usuario de Instagram a silenciar" />
+
+    <Button
+        android:id="@+id/btnAddInstagramContact"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Añadir a silenciados" />
+
+    <TextView
+        android:id="@+id/textInstagramList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="(sin cuentas silenciadas aún)" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:textStyle="bold"
+        android:text="4) Instagram — cuenta a la que siempre cambiar" />
+
+    <EditText
+        android:id="@+id/editInstagramAccount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Dylan_HG" />
+
+    <Button
+        android:id="@+id/btnSaveInstagramAccount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Guardar cuenta" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:textStyle="bold"
+        android:text="5) Tu código de desbloqueo:" />
+
+    <EditText
+        android:id="@+id/editUnlockCode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="🗣️🗣️🗣️🥵" />
+
+    <Button
+        android:id="@+id/btnSaveCode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Guardar código" />
+
+    <Button
+        android:id="@+id/btnStartMonitor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:backgroundTint="#2E7D32"
+        android:text="6) ACTIVAR PROTECCIÓN" />
+
+</LinearLayout>
+</ScrollView>
