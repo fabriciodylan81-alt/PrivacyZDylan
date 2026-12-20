@@ -30,6 +30,17 @@ class MainActivity : AppCompatActivity() {
         textContactList = findViewById(R.id.textContactList)
         textInstagramList = findViewById(R.id.textInstagramList)
 
+        val allButtons = listOf<Button>(
+            findViewById(R.id.btnOverlayPermission),
+            findViewById(R.id.btnAccessibilityPermission),
+            findViewById(R.id.btnAddContact),
+            findViewById(R.id.btnAddInstagramContact),
+            findViewById(R.id.btnSaveInstagramAccount),
+            findViewById(R.id.btnSaveCode),
+            findViewById(R.id.btnStartMonitor)
+        )
+        allButtons.forEach { it.applyPressAnimation() }
+
         findViewById<Button>(R.id.btnOverlayPermission).setOnClickListener {
             if (!Settings.canDrawOverlays(this)) {
                 startActivity(
@@ -42,7 +53,7 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.btnAccessibilityPermission).setOnClickListener {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-            Toast.makeText(this, "Busca 'Privacy Guard' en la lista y actívalo", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Busca 'RBD-INFINITY' en la lista y actívalo", Toast.LENGTH_LONG).show()
         }
 
         findViewById<Button>(R.id.btnAddContact).setOnClickListener {
