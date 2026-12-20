@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Privacy Guard</string>
+    <string name="accessibility_description">Oculta chats de contactos seleccionados en WhatsApp e Instagram cuando el teléfono está en modo restringido.</string>
+</resources>
