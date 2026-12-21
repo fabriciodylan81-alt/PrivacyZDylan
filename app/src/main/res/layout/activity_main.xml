@@ -56,6 +56,16 @@
         android:hint="Nombre tal como aparece en WhatsApp" />
 
     <Button
+        android:id="@+id/btnPickContact"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/button_bg"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:text="Elegir contacto de mi lista" />
+
+    <Button
         android:id="@+id/btnAddContact"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
