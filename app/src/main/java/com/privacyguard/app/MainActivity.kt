@@ -1,14 +1,19 @@
 package com.privacyguard.app
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
+import android.provider.ContactsContract
 import android.provider.Settings
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 
 class MainActivity : AppCompatActivity() {
 
@@ -18,6 +23,32 @@ class MainActivity : AppCompatActivity() {
     private lateinit var editUnlockCode: EditText
     private lateinit var textContactList: TextView
     private lateinit var textInstagramList: TextView
+
+    private val pickContactLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val contactUri = result.data?.data ?: return@registerForActivityResult
+            val cursor = contentResolver.query(contactUri, null, null, null, null)
+            cursor?.use {
+                if (it.moveToFirst()) {
+                    val nameIndex = it.getColumnIndex(ContactsContract.Contacts.DISPLAY_NAME)
+                    if (nameIndex >= 0) {
+                        val name = it.getString(nameIndex)
+                        editContactName.setText(name)
+                        Toast.makeText(this, "Contacto elegido: $name", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+    }
+
+    private val requestContactsPermission = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) openContactPicker() else
+            Toast.makeText(this, "Necesitas dar permiso de Contactos para elegir uno", Toast.LENGTH_LONG).show()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +64,7 @@ class MainActivity : AppCompatActivity() {
         val allButtons = listOf<Button>(
             findViewById(R.id.btnOverlayPermission),
             findViewById(R.id.btnAccessibilityPermission),
+            findViewById(R.id.btnPickContact),
             findViewById(R.id.btnAddContact),
             findViewById(R.id.btnAddInstagramContact),
             findViewById(R.id.btnSaveInstagramAccount),
@@ -53,7 +85,21 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.btnAccessibilityPermission).setOnClickListener {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-            Toast.makeText(this, "Busca 'RBD-INFINITY' en la lista y actívalo", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                this,
+                "Busca 'RBD-INFINITY' en la lista y actívalo (OJO: hay que volver a activarlo cada vez que reinstalas la app)",
+                Toast.LENGTH_LONG
+            ).show()
+        }
+
+        findViewById<Button>(R.id.btnPickContact).setOnClickListener {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS)
+                == PackageManager.PERMISSION_GRANTED
+            ) {
+                openContactPicker()
+            } else {
+                requestContactsPermission.launch(Manifest.permission.READ_CONTACTS)
+            }
         }
 
         findViewById<Button>(R.id.btnAddContact).setOnClickListener {
@@ -100,6 +146,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         refreshLists()
+    }
+
+    private fun openContactPicker() {
+        val intent = Intent(Intent.ACTION_PICK, ContactsContract.Contacts.CONTENT_URI)
+        pickContactLauncher.launch(intent)
     }
 
     private fun refreshLists() {
